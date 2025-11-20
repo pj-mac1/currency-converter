@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>QuickConvert — Register</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+</head>
+<body class="site">
+  <header class="nav-wrap">
+    <div class="container nav">
+      <a class="brand" href="index.html">QuickConvert</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="converter.html">Converter</a>
+        <a href="history.html">History</a>
+        <a href="invoice.html">Invoice</a>
+        <a href="themes.html">Themes</a>
+        <a href="register.html" class="active">Register</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button class="nav-toggle" aria-label="open menu">&#9776;</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card register-card">
+      <h1>Create an account</h1>
+      <p class="muted">Demo registration form — no backend. Passwords are not transmitted anywhere in this demo.</p>
+
+      <form class="register-form" action="#" method="post" onsubmit="alert('This is a demo — registration not submitted.'); return false;">
+        <label for="username">Username</label>
+        <input id="username" type="text" required placeholder="Choose a username" />
+
+        <label for="emailReg">Email</label>
+        <input id="emailReg" type="email" required placeholder="you@example.com" />
+
+        <label for="password">Password</label>
+        <input id="password" type="password" required placeholder="Choose a password" />
+
+        <label for="confirm">Confirm Password</label>
+        <input id="confirm" type="password" required placeholder="Repeat password" />
+
+        <div class="row">
+          <button class="btn" type="submit">Register</button>
+          <button class="btn ghost" type="reset">Reset</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <p>&copy; <span id="year6"></span> QuickConvert — Register demo.</p>
+  </footer>
+
+  <script>
+    document.getElementById('year6').textContent = new Date().getFullYear();
+    document.querySelector('.nav-toggle').addEventListener('click', ()=> document.querySelector('.nav-links').classList.toggle('open'));
+  </script>
+</body>
+</html>

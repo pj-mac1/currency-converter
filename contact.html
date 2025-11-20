@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>QuickConvert — Contact</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+</head>
+<body class="site">
+  <header class="nav-wrap">
+    <div class="container nav">
+      <a class="brand" href="index.html">QuickConvert</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="converter.html">Converter</a>
+        <a href="history.html">History</a>
+        <a href="invoice.html">Invoice</a>
+        <a href="themes.html">Themes</a>
+        <a href="register.html">Register</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" class="active">Contact</a>
+      </nav>
+      <button class="nav-toggle" aria-label="open menu">&#9776;</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card contact-card">
+      <h1>Contact Us</h1>
+      <p class="muted">This contact form is styled with HTML/CSS only. No backend is attached — it's for demonstration purposes.</p>
+
+      <form class="contact-form" action="#" method="post" onsubmit="alert('This is a demo — form not submitted.'); return false;">
+        <label for="name">Name</label>
+        <input id="name" type="text" placeholder="Your name" required />
+
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="you@example.com" required />
+
+        <label for="message">Message</label>
+        <textarea id="message" rows="6" placeholder="Your message..." required></textarea>
+
+        <div class="row">
+          <button class="btn" type="submit">Send Message</button>
+          <button class="btn ghost" type="reset">Reset</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <p>&copy; <span id="year4"></span> QuickConvert — Contact demo.</p>
+  </footer>
+
+  <script>
+    document.getElementById('year4').textContent = new Date().getFullYear();
+    document.querySelector('.nav-toggle').addEventListener('click', ()=> document.querySelector('.nav-links').classList.toggle('open'));
+  </script>
+</body>
+</html>

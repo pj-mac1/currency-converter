@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>QuickConvert — Themes</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+</head>
+<body class="site">
+  <header class="nav-wrap">
+    <div class="container nav">
+      <a class="brand" href="index.html">QuickConvert</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="converter.html">Converter</a>
+        <a href="history.html">History</a>
+        <a href="invoice.html">Invoice</a>
+        <a href="themes.html" class="active">Themes</a>
+        <a href="register.html">Register</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button class="nav-toggle" aria-label="open menu">&#9776;</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1>Themes</h1>
+      <p class="muted">Choose a theme preview below. The themes are implemented using CSS classes and variables. Because this is a static demo, selection applies to this page only (pure CSS). For a full-site persistent theme, you'd persist a preference (cookie/localStorage) and apply the class on every page.</p>
+
+      <!-- CSS-only theme switcher: radio inputs control which .demo-site block receives styles via :checked -->
+      <div class="theme-switcher">
+        <form class="theme-form" action="#" onsubmit="return false;">
+          <label class="radio">
+            <input type="radio" name="theme" value="light" checked />
+            <span>Light</span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="theme" value="dark" />
+            <span>Dark</span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="theme" value="blue" />
+            <span>Blue</span>
+          </label>
+        </form>
+
+        <!-- Demo area: each demo wrapper responds to the radio selection using sibling selectors -->
+        <div class="demo-area">
+          <!-- Light theme demo -->
+          <div class="demo-card demo-light">
+            <h3>Light Theme (default)</h3>
+            <p class="muted">A bright, high-contrast theme good for daytime use.</p>
+            <a class="btn" href="converter.html">Open Converter</a>
+          </div>
+
+          <!-- Dark theme demo -->
+          <div class="demo-card demo-dark">
+            <h3>Dark Theme</h3>
+            <p class="muted">Low-light friendly, reduces glare.</p>
+            <a class="btn" href="converter.html">Open Converter</a>
+          </div>
+
+          <!-- Blue theme demo -->
+          <div class="demo-card demo-blue">
+            <h3>Blue Theme</h3>
+            <p class="muted">Cool blue tones for a calm UI.</p>
+            <a class="btn" href="converter.html">Open Converter</a>
+          </div>
+        </div>
+
+        <p class="muted tiny">Note: In this demo the radio controls change the visual previews via CSS. For full-site persistent changes, add a small bit of client-side logic to add `class="theme-dark"` (or -blue) to the &lt;body&gt; element on all pages.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <p>&copy; <span id="year5"></span> QuickConvert — Themes demo.</p>
+  </footer>
+
+  <script>
+    // Minimal script to make the theme preview reactive (only affects this page).
+    // This script simply toggles a class on the .demo-area for a better UX; not required.
+    document.getElementById('year5').textContent = new Date().getFullYear();
+    const radios = document.querySelectorAll('input[name="theme"]');
+    const demoArea = document.querySelector('.demo-area');
+
+    function updateThemePreview() {
+      const selected = document.querySelector('input[name="theme"]:checked').value;
+      demoArea.dataset.theme = selected;
+    }
+    radios.forEach(r => r.addEventListener('change', updateThemePreview));
+    updateThemePreview();
+
+    document.querySelector('.nav-toggle').addEventListener('click', ()=> document.querySelector('.nav-links').classList.toggle('open'));
+  </script>
+</body>
+</html>

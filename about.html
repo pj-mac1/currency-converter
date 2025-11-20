@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>QuickConvert — About</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+</head>
+<body class="site">
+  <header class="nav-wrap">
+    <div class="container nav">
+      <a class="brand" href="index.html">QuickConvert</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="converter.html">Converter</a>
+        <a href="history.html">History</a>
+        <a href="invoice.html">Invoice</a>
+        <a href="themes.html">Themes</a>
+        <a href="register.html">Register</a>
+        <a href="about.html" class="active">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button class="nav-toggle" aria-label="open menu">&#9776;</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1>How QuickConvert works</h1>
+      <p class="muted">QuickConvert is a static demo application designed to demonstrate a clean, accessible UI for currency conversion using client-side logic.</p>
+
+      <h2>Conversion logic</h2>
+      <p>The converter page uses sample (static) exchange rates embedded in the page to perform conversions. The algorithm converts the source currency to a common base (USD in this demo) and then to the target currency. This keeps math simple and precise:</p>
+      <pre class="code-block">
+// amount_in_usd = amount / rate_of_source
+// result = amount_in_usd * rate_of_target
+      </pre>
+
+      <h2>Mission & purpose</h2>
+      <p>Our goal is to provide a minimal, readable codebase that shows how a small multi-page application can be structured using plain HTML and CSS. It's ideal for learning or quick prototypes. For production apps you'd replace the static rates with a secure server-side fetch from a rates API and add authentication and storage.</p>
+
+      <h3>Privacy & data</h3>
+      <p>This demo does not persist user data or submit forms to a server — all forms are static and for presentation only.</p>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <p>&copy; <span id="year3"></span> QuickConvert — About.</p>
+  </footer>
+
+  <script>
+    document.getElementById('year3').textContent = new Date().getFullYear();
+    // Nav toggle
+    document.querySelector('.nav-toggle').addEventListener('click', ()=> document.querySelector('.nav-links').classList.toggle('open'));
+  </script>
+</body>
+</html>

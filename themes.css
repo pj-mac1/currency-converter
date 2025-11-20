@@ -1,0 +1,69 @@
+/* css/themes.css
+   Theme overrides using CSS custom properties. The site uses the .site body class by default.
+   To apply a theme site-wide, add one of the theme classes to the <body> element:
+   e.g. <body class="site theme-dark"> or <body class="site theme-blue">
+*/
+
+/* Default light theme (already defined in style.css root) - explicit for clarity */
+.site {
+  /* no changes; style.css root vars are used for light */
+}
+
+/* Dark theme class */
+.site.theme-dark, .demo-area[data-theme="dark"] .demo-card, .demo-dark {
+  --bg: #0b1220;
+  --surface: #0f1724;
+  --text: #e6eef8;
+  --muted: #9aa6bb;
+  --accent: #3b82f6;
+  --accent-contrast: #ffffff;
+  --card-shadow: 0 6px 30px rgba(2,6,23,0.6);
+  background:var(--bg);
+  color:var(--text);
+}
+
+/* Blue theme class */
+.site.theme-blue, .demo-area[data-theme="blue"] .demo-card, .demo-blue {
+  --bg: #eaf2ff;
+  --surface: #ffffff;
+  --text: #07203a;
+  --muted: #4b6b82;
+  --accent: #0ea5e9;
+  --accent-contrast: #022b3a;
+  --card-shadow: 0 8px 24px rgba(6,30,50,0.06);
+  background:var(--bg);
+  color:var(--text);
+}
+
+/* Light explicit override for preview boxes and demo-area checked states */
+.demo-area[data-theme="light"] .demo-card, .demo-light {
+  --bg: #ffffff;
+  --surface: #fbfbfd;
+  --text: #111827;
+  --muted: #6b7280;
+  --accent: #2563eb;
+  --accent-contrast: #ffffff;
+  --card-shadow: 0 6px 18px rgba(16,24,40,0.06);
+}
+
+/* Make the demo-card styling responsive to theme variables */
+.demo-card {
+  background:var(--surface);
+  color:var(--text);
+  box-shadow:var(--card-shadow);
+}
+.demo-card .btn { background:var(--accent); color:var(--accent-contrast); }
+
+/* The following small rule makes the theme-radio selection highlight the corresponding preview card */
+.theme-form input[value="light"]:checked ~ .demo-area .demo-light,
+.theme-form input[value="dark"]:checked ~ .demo-area .demo-dark,
+.theme-form input[value="blue"]:checked ~ .demo-area .demo-blue {
+  transform:translateY(-6px);
+  box-shadow:0 12px 36px rgba(0,0,0,0.08);
+}
+
+/* Note:
+   Because this is a static demo, to apply a full-site theme you can add the class
+   "theme-dark" or "theme-blue" to the <body> element on any page. The styles
+   above will then use these variables site-wide.
+*/

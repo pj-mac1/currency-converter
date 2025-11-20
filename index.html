@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>QuickConvert — Home</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+</head>
+<body class="site">
+  <!-- Main navigation present on every page -->
+  <header class="nav-wrap">
+    <div class="container nav">
+      <a class="brand" href="index.html">QuickConvert</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="converter.html">Converter</a>
+        <a href="history.html">History</a>
+        <a href="invoice.html">Invoice</a>
+        <a href="themes.html">Themes</a>
+        <a href="register.html">Register</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button class="nav-toggle" aria-label="open menu">&#9776;</button>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section class="hero card">
+      <h1>QuickConvert</h1>
+      <p class="lead">Fast, clean, and responsive currency conversion tools for everyday use. No accounts needed — try the converter, view sample invoices, or browse conversion history.</p>
+      <div class="cta-row">
+        <a class="btn" href="converter.html">Open Converter</a>
+        <a class="btn ghost" href="history.html">View History</a>
+      </div>
+    </section>
+
+    <section class="features card">
+      <h2>Overview of features</h2>
+      <ul class="feature-list">
+        <li><strong>All major currencies:</strong> USD, EUR, GBP, JPY, INR, CNY, AUD, CAD, CHF and more.</li>
+        <li><strong>Responsive UI:</strong> Flexbox & Grid layout for mobile and desktop.</li>
+        <li><strong>Themes:</strong> Light, Dark and Blue theme samples (see Themes page).</li>
+        <li><strong>History & Invoice:</strong> View a fake history table and a sample invoice layout.</li>
+        <li><strong>Plain HTML/CSS:</strong> No frameworks, minimal JavaScript only where conversion math is required.</li>
+      </ul>
+    </section>
+
+    <aside class="card quick-links">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="converter.html">Go to Converter</a></li>
+        <li><a href="register.html">Create an account (demo)</a></li>
+        <li><a href="invoice.html">Sample Invoice</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer class="container footer">
+    <p>&copy; <span id="year"></span> QuickConvert — A demo currency converter. No backend, for demonstration only.</p>
+  </footer>
+
+  <!-- Small script used only to update footer year and toggle nav on small screens -->
+  <script>
+    // Update year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Simple navbar toggle for small screens (purely UI, no conversion logic)
+    const toggle = document.querySelector('.nav-toggle');
+    const links = document.querySelector('.nav-links');
+    toggle.addEventListener('click', ()=> links.classList.toggle('open'));
+  </script>
+</body>
+</html>

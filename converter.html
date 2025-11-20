@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>QuickConvert — Converter</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+</head>
+<body class="site">
+  <header class="nav-wrap">
+    <div class="container nav">
+      <a class="brand" href="index.html">QuickConvert</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="converter.html" class="active">Converter</a>
+        <a href="history.html">History</a>
+        <a href="invoice.html">Invoice</a>
+        <a href="themes.html">Themes</a>
+        <a href="register.html">Register</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button class="nav-toggle" aria-label="open menu">&#9776;</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card converter-card">
+      <h1>Currency Converter</h1>
+      <p class="muted">Convert between major currencies. Rates below are example (static) rates — update in the script as needed.</p>
+
+      <!-- Converter form (pure HTML). JS below handles the conversion logic. -->
+      <form id="converter" class="converter-form" onsubmit="return false;">
+        <label for="amount">Amount</label>
+        <input id="amount" type="number" inputmode="decimal" step="any" value="100" required />
+
+        <label for="from">From</label>
+        <select id="from">
+          <option value="USD" selected>USD — US Dollar</option>
+          <option value="EUR">EUR — Euro</option>
+          <option value="GBP">GBP — British Pound</option>
+          <option value="JPY">JPY — Japanese Yen</option>
+          <option value="AUD">AUD — Australian Dollar</option>
+          <option value="CAD">CAD — Canadian Dollar</option>
+          <option value="INR">INR — Indian Rupee</option>
+          <option value="CNY">CNY — Chinese Yuan</option>
+          <option value="CHF">CHF — Swiss Franc</option>
+          <option value="SGD">SGD — Singapore Dollar</option>
+          <option value="NZD">NZD — New Zealand Dollar</option>
+        </select>
+
+        <label for="to">To</label>
+        <select id="to">
+          <option value="EUR">EUR — Euro</option>
+          <option value="USD">USD — US Dollar</option>
+          <option value="GBP">GBP — British Pound</option>
+          <option value="JPY" selected>JPY — Japanese Yen</option>
+          <option value="AUD">AUD — Australian Dollar</option>
+          <option value="CAD">CAD — Canadian Dollar</option>
+          <option value="INR">INR — Indian Rupee</option>
+          <option value="CNY">CNY — Chinese Yuan</option>
+          <option value="CHF">CHF — Swiss Franc</option>
+          <option value="SGD">SGD — Singapore Dollar</option>
+          <option value="NZD">NZD — New Zealand Dollar</option>
+        </select>
+
+        <div class="row">
+          <button class="btn" id="convertBtn" type="button">Convert</button>
+          <button class="btn ghost" id="swapBtn" type="button" title="Swap currencies">Swap</button>
+        </div>
+
+        <div id="result" class="result card muted">
+          <!-- conversion result shows here -->
+          Enter an amount and click Convert.
+        </div>
+      </form>
+
+      <section class="rates card">
+        <h3>Sample rates (static)</h3>
+        <p class="muted">These sample rates are embedded in the page for demo purposes. Replace with live rates via API in a real app.</p>
+        <ul class="rate-list">
+          <li>1 USD = 0.92 EUR</li>
+          <li>1 USD = 0.78 GBP</li>
+          <li>1 USD = 151.20 JPY</li>
+          <li>1 USD = 83.50 INR</li>
+          <li>1 USD = 6.9 CNY</li>
+          <li>1 USD = 1.36 AUD</li>
+          <li>1 USD = 1.25 CAD</li>
+          <li>1 USD = 0.92 CHF</li>
+        </ul>
+        <p class="muted tiny">Note: For production you would fetch rates from a reliable API; this demo uses static rates to keep everything client-side and offline-capable.</p>
+      </section>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <p>&copy; <span id="year2"></span> QuickConvert — Demo converter only.</p>
+  </footer>
+
+  <!-- Minimal JavaScript used only for conversion math and minor UI (allowed per instructions). -->
+  <script>
+    // Update footer year
+    document.getElementById('year2').textContent = new Date().getFullYear();
+
+    // Static sample conversion rates expressed as relative to 1 USD.
+    // These are example values — update as needed.
+    const ratesToUSD = {
+      USD: 1,
+      EUR: 0.92,
+      GBP: 0.78,
+      JPY: 151.20,
+      AUD: 1.36,
+      CAD: 1.25,
+      INR: 83.50,
+      CNY: 6.90,
+      CHF: 0.92,
+      SGD: 1.36,
+      NZD: 1.55
+    };
+
+    // Helper: convert amount from currency A to currency B
+    function convert(amount, from, to) {
+      // Convert the "from" value to USD first, then to "to".
+      // All rates are 1 USD = X <currency>; to convert FROM currency:
+      // amount_in_usd = amount / ratesToUSD[from]
+      // result = amount_in_usd * ratesToUSD[to]
+      if (!ratesToUSD[from] || !ratesToUSD[to]) return null;
+      const amountInUSD = amount / ratesToUSD[from];
+      const result = amountInUSD * ratesToUSD[to];
+      return result;
+    }
+
+    const amountEl = document.getElementById('amount');
+    const fromEl = document.getElementById('from');
+    const toEl = document.getElementById('to');
+    const resultEl = document.getElementById('result');
+    const convertBtn = document.getElementById('convertBtn');
+    const swapBtn = document.getElementById('swapBtn');
+
+    convertBtn.addEventListener('click', () => {
+      const amount = parseFloat(amountEl.value);
+      const from = fromEl.value;
+      const to = toEl.value;
+      if (isNaN(amount)) {
+        resultEl.textContent = 'Please enter a valid number.';
+        return;
+      }
+      const converted = convert(amount, from, to);
+      if (converted === null) {
+        resultEl.textContent = 'Conversion rate not available for selected currencies.';
+        return;
+      }
+      // Format result with up to 4 decimal places for readability; for JPY show no decimals
+      const decimals = (to === 'JPY') ? 0 : 4;
+      resultEl.innerHTML = `
+        <strong>${amount.toLocaleString(undefined, {maximumFractionDigits:4})} ${from}</strong>
+        = <strong>${converted.toLocaleString(undefined, {maximumFractionDigits:decimals})} ${to}</strong>
+        <div class="tiny muted">Rate used: 1 ${from} ≈ ${(1 / ratesToUSD[from] * ratesToUSD[to]).toFixed(6)} ${to}</div>
+      `;
+    });
+
+    // Swap currencies
+    swapBtn.addEventListener('click', () => {
+      const prevFrom = fromEl.value;
+      fromEl.value = toEl.value;
+      toEl.value = prevFrom;
+    });
+  </script>
+</body>
+</html>

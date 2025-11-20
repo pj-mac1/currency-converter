@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>QuickConvert — Sample Invoice</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+</head>
+<body class="site">
+  <header class="nav-wrap">
+    <div class="container nav">
+      <a class="brand" href="index.html">QuickConvert</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="converter.html">Converter</a>
+        <a href="history.html">History</a>
+        <a href="invoice.html" class="active">Invoice</a>
+        <a href="themes.html">Themes</a>
+        <a href="register.html">Register</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button class="nav-toggle" aria-label="open menu">&#9776;</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card invoice-card">
+      <div class="invoice-header">
+        <div>
+          <h2>QuickConvert</h2>
+          <div class="muted tiny">123 Demo St, Example City</div>
+        </div>
+        <div class="invoice-meta">
+          <div><strong>Invoice #</strong> QCV-2025-001</div>
+          <div><strong>Date</strong> 2025-11-19</div>
+        </div>
+      </div>
+
+      <hr />
+
+      <div class="invoice-to">
+        <strong>Bill To:</strong>
+        <div>Jane Doe</div>
+        <div>jane@example.com</div>
+      </div>
+
+      <table class="invoice-table">
+        <thead>
+          <tr>
+            <th>Description</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Amount</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Currency conversion</td>
+            <td>USD</td>
+            <td>EUR</td>
+            <td>100.00</td>
+            <td>92.00</td>
+          </tr>
+          <tr>
+            <td>Service fee (1%)</td>
+            <td colspan="3"></td>
+            <td>0.92</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="4" class="text-right"><strong>Total</strong></td>
+            <td><strong>92.92</strong></td>
+          </tr>
+        </tfoot>
+      </table>
+
+      <div class="invoice-actions">
+        <!-- mailto link opens user's mail client; prefilled subject/body demonstrates the intent -->
+        <a class="btn" href="mailto:jane@example.com?subject=Invoice%20QCV-2025-001&body=Please%20find%20attached%20the%20invoice%20QCV-2025-001.%0AAmount:%2092.92%20EUR%0AThank%20you!">Send Invoice to Email</a>
+        <button class="btn ghost" onclick="window.print();">Print Invoice</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <p>&copy; <span id="year8"></span> QuickConvert — Sample invoice.</p>
+  </footer>
+
+  <script>
+    document.getElementById('year8').textContent = new Date().getFullYear();
+    document.querySelector('.nav-toggle').addEventListener('click', ()=> document.querySelector('.nav-links').classList.toggle('open'));
+  </script>
+</body>
+</html>

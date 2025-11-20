@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>QuickConvert — History</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+</head>
+<body class="site">
+  <header class="nav-wrap">
+    <div class="container nav">
+      <a class="brand" href="index.html">QuickConvert</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="converter.html">Converter</a>
+        <a href="history.html" class="active">History</a>
+        <a href="invoice.html">Invoice</a>
+        <a href="themes.html">Themes</a>
+        <a href="register.html">Register</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button class="nav-toggle" aria-label="open menu">&#9776;</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1>Conversion History</h1>
+      <p class="muted">This table contains sample conversion records (fake data) to demonstrate a history layout and responsive table design.</p>
+
+      <div class="table-wrap">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>From</th>
+              <th>To</th>
+              <th>Amount</th>
+              <th>Converted</th>
+              <th>Rate</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2025-11-18</td>
+              <td>USD</td>
+              <td>EUR</td>
+              <td>100.00</td>
+              <td>92.00</td>
+              <td>0.9200</td>
+            </tr>
+            <tr>
+              <td>2025-11-17</td>
+              <td>GBP</td>
+              <td>INR</td>
+              <td>50.00</td>
+              <td>5362.50</td>
+              <td>107.25</td>
+            </tr>
+            <tr>
+              <td>2025-11-16</td>
+              <td>EUR</td>
+              <td>JPY</td>
+              <td>75.00</td>
+              <td>12324</td>
+              <td>164.32</td>
+            </tr>
+            <tr>
+              <td>2025-11-12</td>
+              <td>INR</td>
+              <td>USD</td>
+              <td>10000.00</td>
+              <td>119.76</td>
+              <td>0.011976</td>
+            </tr>
+            <tr>
+              <td>2025-11-09</td>
+              <td>AUD</td>
+              <td>CAD</td>
+              <td>200.00</td>
+              <td>183.82</td>
+              <td>0.9191</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <p>&copy; <span id="year7"></span> QuickConvert — Sample history.</p>
+  </footer>
+
+  <script>
+    document.getElementById('year7').textContent = new Date().getFullYear();
+    document.querySelector('.nav-toggle').addEventListener('click', ()=> document.querySelector('.nav-links').classList.toggle('open'));
+  </script>
+</body>
+</html>
+ss
